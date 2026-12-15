@@ -106,7 +106,12 @@ def main():
             "repository": {},
             "version": {"type": "int"},
             "mode": {
-                "choices": ["structured", "simple", "simple_and_structured", "verbatim"],
+                "choices": [
+                    "structured",
+                    "simple",
+                    "simple_and_structured",
+                    "verbatim",
+                ],
             },
         },
         required_if=(

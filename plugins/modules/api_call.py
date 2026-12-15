@@ -61,10 +61,15 @@ RETURN = r"""
 
 import json
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpAnsibleModule,
+)
 
 try:
-    from pulp_glue.common.context import NotImplementedFake, PreprocessedEntityDefinition
+    from pulp_glue.common.context import (
+        NotImplementedFake,
+        PreprocessedEntityDefinition,
+    )
 except ImportError:
     NotImplementedFake = None
     PreprocessedEntityDefinition = None
@@ -87,7 +92,10 @@ def main():
             body = module.params["body"]
         else:
             body = PreprocessedEntityDefinition(json.loads(json_body), _partial=False)
-        if module.pulp_ctx.api.operations[operation_id][0].upper() not in ["GET", "HEAD"]:
+        if module.pulp_ctx.api.operations[operation_id][0].upper() not in [
+            "GET",
+            "HEAD",
+        ]:
             module.set_changed()
         try:
             response = module.pulp_ctx.call(operation_id, parameters=parameters, body=body)

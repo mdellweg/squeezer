@@ -21,7 +21,7 @@ def safe_method_matcher(r1, r2):
         "PUT",
         "PATCH",
         "DELETE",
-    ], "Method {0} not allowed in check_mode".format(r1.method)
+    ], f"Method {r1.method} not allowed in check_mode"
     assert r1.method == r2.method
 
 
@@ -59,7 +59,7 @@ def amp_body_matcher(r1, r2):
             # Older versions of pulp-glue < 0.23 always send "file" as the filename.
             if b'filename="file"' in body1:
                 body2 = re.sub(rb'filename="[^"].*"', b'filename="file"', body2)
-    assert body1 == body2, "{body1} == {body2}".format(body1=body1, body2=body2)
+    assert body1 == body2, f"{body1} == {body2}"
 
 
 def filter_request_uri(request):

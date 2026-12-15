@@ -63,7 +63,9 @@ import traceback
 from contextlib import suppress
 from importlib import import_module
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpAnsibleModule,
+)
 
 try:
     from pulp_glue.common.context import PulpRepositoryContext

@@ -70,10 +70,15 @@ RETURN = r"""
 
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpEntityAnsibleModule,
+)
 
 try:
-    from pulp_glue.rpm.context import PulpRpmPublicationContext, PulpRpmRepositoryContext
+    from pulp_glue.rpm.context import (
+        PulpRpmPublicationContext,
+        PulpRpmRepositoryContext,
+    )
 
     PULP_GLUE_IMPORT_ERR = None
 except ImportError:
@@ -106,9 +111,7 @@ def main():
             )
             # TODO check if version exists
             if version:
-                repository_version_href = repository_ctx.entity[
-                    "versions_href"
-                ] + "{version}/".format(version=version)
+                repository_version_href = repository_ctx.entity["versions_href"] + f"{version}/"
             else:
                 repository_version_href = repository_ctx.entity["latest_version_href"]
             natural_key = {"repository_version": repository_version_href}

@@ -83,7 +83,10 @@ def main():
     with PulpAnsibleModule(
         import_errors=[("pulp-glue", PULP_GLUE_IMPORT_ERR)],
         argument_spec={
-            "content_type": {"choices": ["collection", "role"], "default": "collection"},
+            "content_type": {
+                "choices": ["collection", "role"],
+                "default": "collection",
+            },
             "remote": {"required": False},
             "repository": {"required": True},
             "timeout": {"type": "int", "default": 3600},

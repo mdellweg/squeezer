@@ -53,7 +53,9 @@ RETURN = r"""
 import traceback
 from datetime import datetime
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpAnsibleModule,
+)
 
 try:
     from pulp_glue.core.context import PulpTaskContext

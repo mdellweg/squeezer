@@ -75,10 +75,15 @@ RETURN = r"""
 
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpEntityAnsibleModule,
+)
 
 try:
-    from pulp_glue.file.context import PulpFilePublicationContext, PulpFileRepositoryContext
+    from pulp_glue.file.context import (
+        PulpFilePublicationContext,
+        PulpFileRepositoryContext,
+    )
 
     PULP_GLUE_IMPORT_ERR = None
 except ImportError:

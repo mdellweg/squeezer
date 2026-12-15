@@ -107,7 +107,9 @@ RETURN = r"""
 import json
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpEntityAnsibleModule,
+)
 
 try:
     from pulp_glue.rpm.context import PulpRpmRemoteContext, PulpRpmRepositoryContext

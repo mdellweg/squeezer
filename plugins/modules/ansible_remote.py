@@ -132,7 +132,7 @@ except ImportError:
 
 def collections_up(collections):
     # Fake yaml ...
-    collection_list = "\n".join(("  - " + collection for collection in sorted(collections)))
+    collection_list = "\n".join("  - " + collection for collection in sorted(collections))
     return "collections:\n" + collection_list
 
 
@@ -158,7 +158,10 @@ def main():
         context_class=PulpRemoteContext,
         import_errors=[("pulp-glue", PULP_GLUE_IMPORT_ERR)],
         argument_spec={
-            "content_type": {"choices": ["collection", "role"], "default": "collection"},
+            "content_type": {
+                "choices": ["collection", "role"],
+                "default": "collection",
+            },
             "policy": {"choices": ["immediate"]},
             "collections": {"type": "list", "elements": "str"},
             "auth_url": {},
@@ -173,7 +176,13 @@ def main():
             module.context = PulpAnsibleCollectionRemoteContext(module.pulp_ctx)
         else:
             module.context = PulpAnsibleRoleRemoteContext(module.pulp_ctx)
-            for key in ["collections", "auth_url", "token", "sync_dependencies", "signed_only"]:
+            for key in [
+                "collections",
+                "auth_url",
+                "token",
+                "sync_dependencies",
+                "signed_only",
+            ]:
                 if module.params[key] is not None:
                     raise SqueezerException(f"'{key}' can only be used with collection remotes.")
 

@@ -16,13 +16,14 @@ jobs:
       - name: "Set up Python"
         uses: "actions/setup-python@v7"
         with:
-          python-version: "3.10"
-      - name: "Install dependencies"
-        run: |
-          pip install -r requirements-lint.txt
+          python-version: "3.13"
+      - name: "Install uv"
+        uses: "astral-sh/setup-uv@v7"
+        with:
+          enable-cache: true
       - name: "Run linter"
         run: |
-          make lint
+          uv run make lint
 
   test:
     needs:

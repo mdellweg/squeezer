@@ -3,22 +3,21 @@ dev = [
   "ansible-core",
   "ansible-runner>=2.4.3",
   "flake8>=7.3.0",
-  "pulp-glue>=0.29.2,<0.40",
-  "pulp-glue-deb>=0.3.0,<0.5",
+  "pulp-glue<0.41,>=0.39.5",
+  "pulp-glue-deb<0.6,>=0.4.0",
   "pycodestyle>=2.14.0",
   "pylint>=4.0.6",
   "pytest>=4.4.0",
   "pytest-xdist>=3.8.0",
+  "ruff>=0.17.7",
+  "ty>=1.4.0",
   "vcrpy",
   "voluptuous>=0.16.0",
+  "yamllint>=1.38.0",
 ]
 
-[tool.black]
+[tool.ruff]
 line-length = 100
-
-[tool.isort]
-profile = "black"
-line_length = 100
 
 [tool.bumpversion]
 current_version = "0.5.0-dev"

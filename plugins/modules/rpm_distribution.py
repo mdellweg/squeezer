@@ -112,11 +112,16 @@ RETURN = r"""
 
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpEntityAnsibleModule,
+)
 
 try:
     from pulp_glue.core.context import PulpContentGuardContext
-    from pulp_glue.rpm.context import PulpRpmDistributionContext, PulpRpmRepositoryContext
+    from pulp_glue.rpm.context import (
+        PulpRpmDistributionContext,
+        PulpRpmRepositoryContext,
+    )
 
     PULP_GLUE_IMPORT_ERR = None
 except ImportError:

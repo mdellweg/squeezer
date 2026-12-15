@@ -40,16 +40,16 @@ info:
 format:
 	python .ci/scripts/update_action_groups.py
 	python .ci/scripts/update_requirements.py
-	isort .
-	black .
+	ruff check --select "I" --fix
+	ruff format
 
 lint: $(MANIFEST) | tests/playbooks/vars/server.yaml
 	python .ci/scripts/update_action_groups.py --check
 	python .ci/scripts/update_requirements.py --check
 	yamllint -f parsable tests/playbooks
 	ansible-playbook --syntax-check tests/playbooks/*.yaml | grep -v '^$$'
-	black --check --diff .
-	isort -c --diff .
+	ruff format --check
+	ruff check
 	GALAXY_IMPORTER_CONFIG=tests/galaxy-importer.cfg python -m galaxy_importer.main $(NAMESPACE)-$(NAME)-$(VERSION).tar.gz
 	@echo "🙊 Code 🙉 LGTM 🙈"
 

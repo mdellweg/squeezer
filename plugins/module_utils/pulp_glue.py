@@ -1,10 +1,6 @@
 # copyright (c) 2022, Matthias Dellweg
 # GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
 
-from __future__ import absolute_import, division, print_function
-
-__metaclass__ = type
-
 
 import traceback
 
@@ -45,8 +41,14 @@ __VERSION__ = "0.5.0-dev"
 class PulpAnsibleModule(AnsibleModule):
     def __init__(self, **kwargs):
         argument_spec = {
-            "pulp_url": {"required": True, "fallback": (env_fallback, ["SQUEEZER_PULP_URL"])},
-            "username": {"required": False, "fallback": (env_fallback, ["SQUEEZER_USERNAME"])},
+            "pulp_url": {
+                "required": True,
+                "fallback": (env_fallback, ["SQUEEZER_PULP_URL"]),
+            },
+            "username": {
+                "required": False,
+                "fallback": (env_fallback, ["SQUEEZER_USERNAME"]),
+            },
             "password": {
                 "required": False,
                 "no_log": True,
@@ -211,7 +213,7 @@ class PulpEntityAnsibleModule(PulpAnsibleModule):
         return self.context.converge(desired_entity, defaults=defaults)
 
     def process_info(self, natural_key, desired_attributes):
-        if any((value is not None for value in desired_attributes.values())):
+        if any(value is not None for value in desired_attributes.values()):
             raise SqueezerException("Cannot use attributes when querying entities.")
         # TODO turn this into a filtering query instead
         if None in natural_key.values():
