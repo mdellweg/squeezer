@@ -38,7 +38,11 @@ values = [
 ]
 
 [[tool.bumpversion.files]]
-filename = "./galaxy.yml"
+filename = "{repo_root}/galaxy.yml"
+search = "version: \"{current_version}\""
+replace = "version: \"{new_version}\""
 
 [[tool.bumpversion.files]]
-filename = "./plugins/module_utils/pulp_glue.py"
+filename = "{repo_root}/plugins/module_utils/pulp_glue.py"
+search = "__VERSION__ = \"{current_version}\""
+replace = "__VERSION__ = \"{new_version}\""
